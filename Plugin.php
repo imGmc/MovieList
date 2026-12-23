@@ -9,7 +9,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
  *
  * @package MovieList
  * @author 关关和六六
- * @version 1.1.6
+ * @version 1.1.7
  * @since 1.3.0
  * @link https://www.gmcllp.cn
  */

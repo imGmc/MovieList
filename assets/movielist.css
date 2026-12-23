@@ -7,6 +7,7 @@
     --ml-card-bg: #ffffff;
     --ml-text: #3a3a3a;
     --ml-sub: #9a9a9a;
+    --ml-comment: #6e6e6e;
     --ml-line: #ececec;
     --ml-accent: #3c85d8;
     --ml-shadow: 0 2px 12px rgba(0,0,0,.07);
@@ -16,6 +17,7 @@ body.theme-dark .movielist-widget {
     --ml-card-bg: #3a3838;
     --ml-text: #d8d4d0;
     --ml-sub: #8b8680;
+    --ml-comment: #b6b1ab;
     --ml-line: #454242;
     --ml-shadow: 0 2px 12px rgba(0,0,0,.25);
     --ml-shadow-hover: 0 6px 20px rgba(0,0,0,.4);
@@ -25,10 +27,15 @@ body.theme-dark .movielist-widget {
     background: var(--ml-card-bg); border-radius: 8px; box-shadow: var(--ml-shadow);
 }
 .movielist-widget .ml-year {
-    margin: 34px 0 16px; font-size: 18px; font-weight: 600; color: var(--ml-text);
-    display: flex; align-items: baseline; gap: 10px;
+    margin: 36px 0 16px; font-size: 18px; font-weight: 600; color: var(--ml-text);
+    display: flex; align-items: center; gap: 12px;
 }
-.movielist-widget .ml-year small { font-size: 12px; font-weight: 400; color: var(--ml-sub); }
+.movielist-widget .ml-year::after {
+    content: ""; order: 2; flex: 1; height: 1px; background: var(--ml-line);
+}
+.movielist-widget .ml-year small {
+    order: 3; font-size: 12px; font-weight: 400; color: var(--ml-sub); white-space: nowrap;
+}
 .movielist-widget .ml-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
@@ -65,7 +72,7 @@ body.theme-dark .movielist-widget {
     position: absolute; inset: 0;
     display: flex; align-items: center; justify-content: center;
     padding: 16px 12px; box-sizing: border-box;
-    font-size: 16px; font-weight: 500; line-height: 1.7; color: rgba(255,255,255,.9);
+    font-size: 16px; font-weight: 500; line-height: 1.7; color: #4b4a48;
     text-align: center; overflow-wrap: break-word; word-break: break-word;
     letter-spacing: 1.5px;
 }
@@ -94,11 +101,15 @@ body.theme-dark .movielist-widget {
     display: flex; gap: 8px; align-items: center;
 }
 .movielist-widget .ml-cat {
+    display: inline-flex; align-items: center; gap: 3px;
     border: 1px solid var(--ml-line); border-radius: 8px;
-    padding: 0 6px; font-size: 11px;
+    padding: 0 6px; font-size: 11px; line-height: 18px;
+}
+.movielist-widget .ml-cat svg {
+    width: 11px; height: 11px; flex: none; display: block;
 }
 .movielist-widget .ml-comment {
-    margin-top: 8px; font-size: 12.5px; line-height: 1.7; color: var(--ml-sub);
+    margin-top: 8px; font-size: 12.5px; line-height: 1.7; color: var(--ml-comment);
     display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     min-height: calc(1.7em * 3);  /* 短感想也占满 3 行高度，全部卡片等高 */
     position: relative;  /* 锚定截断处的渐隐遮罩 */

@@ -19,18 +19,22 @@ use Typecho\Db;
  */
 class Renderer
 {
-    /** 无封面时使用的渐变配色（与 Mirages 首页卡片同源的思路：按片名取固定色） */
+    /** 无封面时使用的浅色纸感渐变（按片名稳定取色，同明度低饱和，搭配深色片名） */
     private const PALETTE = [
-        ['#EB3349', '#F45C43'],
-        ['#DD5E89', '#F7BB97'],
-        ['#4CB8C4', '#3CD3AD'],
-        ['#FF512F', '#F09819'],
-        ['#1A2980', '#26D0CE'],
-        ['#003973', '#E5E5BE'],
-        ['#16A085', '#F4D03F'],
-        ['#FC4A1A', '#F7B733'],
-        ['#3C3B3F', '#605C3C'],
-        ['#11998e', '#38ef7d'],
+        ['#E8EDF2', '#D5DFE9'],  // 浅雾蓝
+        ['#EDE9F0', '#DDD6E5'],  // 浅雾紫
+        ['#E7EEEA', '#D3E0D9'],  // 浅雾绿
+        ['#F1ECE4', '#E3D9C9'],  // 浅米
+        ['#EAEFF0', '#D6E2E4'],  // 浅青灰
+        ['#F0EAEA', '#E3D8D8'],  // 浅灰粉
+    ];
+
+    /** 分类图标（内联 SVG，11×11，currentColor 自动继承标签文字色，不经过 Mirages 图片管线） */
+    private const CATEGORY_ICONS = [
+        '电影' => '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.2"/><path d="M4.8 3.5v9M11.2 3.5v9M2 6h2.8M2 10h2.8M11.2 6H14M11.2 10H14"/></svg>',
+        '剧集' => '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="12" height="8" rx="1.5"/><path d="M5.2 2.5 8 5l2.8-2.5"/></svg>',
+        '动漫' => '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H6.5L3.5 14v-3.5H3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"/><circle cx="6" cy="7" r="0.8" fill="currentColor" stroke="none"/><circle cx="10" cy="7" r="0.8" fill="currentColor" stroke="none"/></svg>',
+        '书'   => '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.6 3.1 4.6 2.8 2 3.3v8.2c2.6-.5 4.6-.2 6 .9 1.4-1.1 3.4-1.4 6-.9V3.3c-2.6-.5-4.6-.2-6 .9z"/><path d="M8 4.2v8.2"/></svg>',
     ];
 
     /**
@@ -240,6 +244,8 @@ class Renderer
             ? '<span class="ml-rating">' . str_repeat('★', $rating) . str_repeat('☆', 5 - $rating) . '</span>'
             : '';
 
+        $catIcon = self::CATEGORY_ICONS[$row['category']] ?? '';
+
         /* 兜底片名：末尾的「空格+数字/字母」（如「飞驰人生 3」）用 &nbsp; 绑定，
          * 避免编号被挤到下一行单独成行，破坏排版。 */
         $fallbackTitle = preg_replace('/\s+([0-9A-Za-z]+)$/u', '&nbsp;$1', self::h($title));
@@ -250,7 +256,7 @@ class Renderer
             . $cover . $badge . '</div>'
             . '<div class="ml-body">'
             . '<div class="ml-title">' . self::h($title) . '</div>'
-            . '<div class="ml-meta"><span class="ml-cat">' . self::h($row['category']) . '</span>'
+            . '<div class="ml-meta"><span class="ml-cat">' . $catIcon . self::h($row['category']) . '</span>'
             . '<span>' . self::h($date) . '</span></div>'
             . '<div class="ml-comment">' . self::h($comment) . '</div>'
             . '</div></div>';
