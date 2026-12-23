@@ -1,0 +1,128 @@
+/**
+ * MovieList 前台卡片墙样式
+ * 作用域限定在 .movielist-widget 内，不影响站点其他区域。
+ * 暗色模式跟随 Mirages 的 body.theme-dark 体系。
+ */
+.movielist-widget {
+    --ml-card-bg: #ffffff;
+    --ml-text: #3a3a3a;
+    --ml-sub: #9a9a9a;
+    --ml-line: #ececec;
+    --ml-accent: #3c85d8;
+    --ml-shadow: 0 2px 12px rgba(0,0,0,.07);
+    --ml-shadow-hover: 0 6px 20px rgba(0,0,0,.13);
+}
+body.theme-dark .movielist-widget {
+    --ml-card-bg: #3a3838;
+    --ml-text: #d8d4d0;
+    --ml-sub: #8b8680;
+    --ml-line: #454242;
+    --ml-shadow: 0 2px 12px rgba(0,0,0,.25);
+    --ml-shadow-hover: 0 6px 20px rgba(0,0,0,.4);
+}
+.movielist-widget .ml-empty {
+    padding: 24px; text-align: center; color: var(--ml-sub);
+    background: var(--ml-card-bg); border-radius: 8px; box-shadow: var(--ml-shadow);
+}
+.movielist-widget .ml-year {
+    margin: 34px 0 16px; font-size: 18px; font-weight: 600; color: var(--ml-text);
+    display: flex; align-items: baseline; gap: 10px;
+}
+.movielist-widget .ml-year small { font-size: 12px; font-weight: 400; color: var(--ml-sub); }
+.movielist-widget .ml-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 18px;
+    align-items: start; /* 展开时只长高自己，不拉伸同排卡片 */
+}
+.movielist-widget .ml-card {
+    background: var(--ml-card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--ml-shadow);
+    transition: transform .2s, box-shadow .2s;
+}
+.movielist-widget .ml-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ml-shadow-hover);
+}
+.movielist-widget .ml-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+}
+.movielist-widget .ml-cover img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    position: relative;
+    /* 覆盖 Mirages 全局 .post-content img{margin:1.25rem auto}，否则封面被顶下 20px、顶部露渐变 */
+    margin: 0;
+}
+/* 无封面兜底：渐变背景 + 完整片名（img 加载失败移除后露出）
+ * 字号克制、字距放松、字重适中，长片名自然折行而不机械撑满；
+ * 末尾编号在渲染层用 &nbsp; 与前文绑定，不会孤立成行。 */
+.movielist-widget .ml-cover-fallback {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px 12px; box-sizing: border-box;
+    font-size: 16px; font-weight: 500; line-height: 1.7; color: rgba(255,255,255,.9);
+    text-align: center; overflow-wrap: break-word; word-break: break-word;
+    letter-spacing: 1.5px;
+}
+.movielist-widget .ml-rating {
+    position: absolute; top: 8px; right: 8px; z-index: 2;
+    background: rgba(0,0,0,.55); color: #fff;
+    font-size: 11px; padding: 2px 7px; border-radius: 10px;
+    letter-spacing: 1px;
+}
+/* 固定正文区高度以统一卡片高度：短标题的余白沉到感想下方，标题与分类保持紧贴 */
+.movielist-widget .ml-body {
+    height: 158px; box-sizing: border-box; padding: 10px 12px 12px;
+}
+/* 展开感想时解除高度锁，让这张卡片自然长高；grid 的 align-items:start
+ * 保证只长高自己，不拉伸同排。class 由 movielist.js 在切换时同步到 .ml-card。 */
+.movielist-widget .ml-card.ml-card-expanded .ml-body { height: auto; }
+/* 标题自然高度（短片名一行 24px，紧贴下方分类/日期），不再固定两行留白。
+ * 长片名由 JS 缩小字号压到最多两行；卡片等高改由 .ml-body 固定高度保证，
+ * 省下的空间落在感想下方而不是标题与分类之间，视觉更紧凑。 */
+.movielist-widget .ml-title {
+    font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--ml-text);
+    min-height: 24px;
+}
+.movielist-widget .ml-meta {
+    margin-top: 4px; font-size: 12px; color: var(--ml-sub);
+    display: flex; gap: 8px; align-items: center;
+}
+.movielist-widget .ml-cat {
+    border: 1px solid var(--ml-line); border-radius: 8px;
+    padding: 0 6px; font-size: 11px;
+}
+.movielist-widget .ml-comment {
+    margin-top: 8px; font-size: 12.5px; line-height: 1.7; color: var(--ml-sub);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: calc(1.7em * 3);  /* 短感想也占满 3 行高度，全部卡片等高 */
+    position: relative;  /* 锚定截断处的渐隐遮罩 */
+}
+.movielist-widget .ml-comment.ml-clampable { cursor: pointer; }
+.movielist-widget .ml-comment.ml-clampable:hover { color: var(--ml-text); }
+/* 截断处的渐隐提示：渐变遮罩 + 小箭头 */
+.movielist-widget .ml-comment.ml-clampable:not(.ml-expanded)::after {
+    content: "▾";
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 2.2em; line-height: 2.2em; text-align: center;
+    font-size: 11px; color: var(--ml-accent);
+    background: linear-gradient(180deg, transparent, var(--ml-card-bg) 78%);
+    pointer-events: none;
+}
+.movielist-widget .ml-comment.ml-expanded { display: block; color: var(--ml-text); }
+.movielist-widget .ml-comment.ml-expanded::after {
+    content: "▴ 收起";
+    display: block; text-align: right;
+    font-size: 11px; color: var(--ml-accent);
+    margin-top: 4px;
+    background: none; height: auto;
+}
+@media (max-width: 480px) {
+    .movielist-widget .ml-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .movielist-widget .ml-comment { font-size: 12px; }
+}

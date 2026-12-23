@@ -1,0 +1,6 @@
+# 封面代理运行时缓存目录
+/cache/
+
+# 系统文件
+.DS_Store
+Thumbs.db

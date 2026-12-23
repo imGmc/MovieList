@@ -1,0 +1,134 @@
+/**
+ * MovieList 后台面板样式
+ *
+ * 由 panel/manage.php 引入，视觉效果与 movielist-admin-preview.html 一致。
+ * 所有选择器限定在 .ml-wrap 下，避免污染 Typecho 管理后台的全局样式。
+ */
+.ml-wrap {
+    display: block;
+    --mla-text: #464646;
+    --mla-sub: #857f7f;
+    --mla-line: #e0e4e8;
+    --mla-blue: #2e9bda;
+    --mla-green: #68a648;
+    --mla-red: #cc5c5c;
+    --mla-star: #f5a623;
+    color: var(--mla-text);
+}
+.ml-wrap a { color: var(--mla-blue); text-decoration: none; }
+.ml-wrap .ml-card {
+    background: #fff; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    padding: 18px 20px; margin-bottom: 18px;
+}
+.ml-wrap .ml-card h2 {
+    font-size: 15px; padding-bottom: 10px; margin: 0 0 16px;
+    border-bottom: 1px solid var(--mla-line); font-weight: 600;
+}
+.ml-wrap .ml-card h2 small { font-weight: 400; color: var(--mla-sub); font-size: 12px; }
+.ml-wrap .ml-row { display: flex; gap: 20px; }
+.ml-wrap .ml-main { flex: 1; min-width: 0; }
+.ml-wrap .ml-side { width: 200px; flex: none; }
+.ml-wrap .ml-field { margin-bottom: 14px; }
+.ml-wrap .ml-field > label, .ml-wrap .ml-field > .ml-label {
+    display: block; font-weight: 600; margin-bottom: 5px;
+}
+.ml-wrap .ml-field label small { font-weight: 400; color: var(--mla-sub); margin-left: 4px; }
+.ml-wrap .ml-field input[type=text],
+.ml-wrap .ml-field input[type=date],
+.ml-wrap .ml-field select,
+.ml-wrap .ml-field textarea {
+    width: 100%; border: 1px solid var(--mla-line); border-radius: 4px;
+    padding: 7px 10px; font-size: 13px; font-family: inherit;
+    background: #fff; color: var(--mla-text); box-sizing: border-box;
+}
+/* Mirages 在后台注入自定义字体，select 继承后 line-height 异常、文字下沉被下边框裁切；
+ * 显式固定高度与行高，与日期框对齐。box-sizing:border-box 由上面的通用规则提供。 */
+.ml-wrap .ml-field select,
+.ml-wrap .ml-field input[type=date] {
+    height: 32px; line-height: 30px; padding: 0 10px;
+}
+.ml-wrap .ml-field input:focus,
+.ml-wrap .ml-field textarea:focus {
+    outline: none; border-color: var(--mla-blue); box-shadow: 0 0 0 2px rgba(46,155,218,.15);
+}
+.ml-wrap .ml-field textarea { height: 84px; resize: vertical; line-height: 1.7; }
+.ml-wrap .ml-dup-hint {
+    display: none; margin-top: 6px; padding: 6px 10px;
+    border: 1px solid #f0d9a8; border-radius: 3px;
+    background: #fffbf0; color: #9a6b12; font-size: 12px; line-height: 1.6;
+}
+.ml-wrap .ml-dup-hint.is-dup { display: block; }
+.ml-wrap .ml-field-inline { display: flex; gap: 8px; }
+.ml-wrap .ml-field-inline > div { flex: 1; min-width: 0; }
+.ml-wrap .ml-stars {
+    font-size: 22px; color: var(--mla-star); cursor: pointer; letter-spacing: 4px; user-select: none;
+}
+.ml-wrap .ml-stars span { transition: color .15s; }
+.ml-wrap .ml-side-label { display: block; font-weight: 600; margin-bottom: 5px; }
+.ml-wrap .ml-cover-preview {
+    width: 100%; aspect-ratio: 2/3; background: #e4e8ec; border: 1px solid var(--mla-line);
+    border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    color: var(--mla-sub); font-size: 12px; overflow: hidden; text-align: center;
+}
+.ml-wrap .ml-cover-preview img { width: 100%; height: 100%; object-fit: cover; }
+.ml-wrap .ml-btn {
+    display: inline-block; border: none; border-radius: 4px; cursor: pointer;
+    padding: 8px 22px; font-size: 13px; font-family: inherit; text-decoration: none;
+}
+.ml-wrap .ml-btn-primary { background: var(--mla-blue); color: #fff; }
+.ml-wrap .ml-btn-primary:hover { background: #2388c2; color: #fff; }
+.ml-wrap .ml-btn-sm { padding: 3px 10px; font-size: 12px; border-radius: 3px; }
+.ml-wrap .ml-btn-edit { background: #f0f6ec; color: var(--mla-green); border: 1px solid #cbdfc0; }
+.ml-wrap .ml-btn-del { background: #fdf1f1; color: var(--mla-red); border: 1px solid #eccaca; }
+.ml-wrap .ml-table { width: 100%; border-collapse: collapse; }
+.ml-wrap .ml-table th { text-align: left; font-size: 12px; color: var(--mla-sub); font-weight: 600; }
+.ml-wrap .ml-table th, .ml-wrap .ml-table td {
+    padding: 9px 8px; border-bottom: 1px solid var(--mla-line); vertical-align: middle;
+}
+.ml-wrap .ml-table tr:last-child td { border-bottom: none; }
+.ml-wrap .ml-table .ml-thumb {
+    width: 36px; height: 50px; object-fit: cover; border-radius: 3px;
+    background: #e4e8ec; display: block;
+}
+.ml-wrap .ml-table .ml-thumb-empty {
+    width: 36px; height: 50px; border-radius: 3px;
+    background: linear-gradient(135deg,#4CB8C4,#3CD3AD);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 12px;
+}
+.ml-wrap .ml-tag {
+    display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 8px;
+    background: #edf5fc; color: var(--mla-blue);
+}
+.ml-wrap .ml-star-txt { color: var(--mla-star); letter-spacing: 1px; }
+.ml-wrap .ml-comment-cell { color: var(--mla-sub); max-width: 260px; }
+.ml-wrap .ml-pager { margin-top: 14px; text-align: right; font-size: 12px; color: var(--mla-sub); }
+.ml-wrap .ml-pager b { color: var(--mla-blue); }
+.ml-wrap .ml-page-nav {
+    display: inline-block; margin: 0 6px; padding: 2px 9px;
+    border: 1px solid var(--mla-line); border-radius: 3px;
+    color: var(--mla-blue); font-size: 12px;
+}
+.ml-wrap a.ml-page-nav:hover { background: #edf5fc; text-decoration: none; }
+.ml-wrap .ml-page-disabled { color: #bbb; border-color: #e8e8e8; cursor: default; }
+/* 列表筛选栏：与标题同行，窄屏换行 */
+.ml-wrap .ml-list-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ml-wrap .ml-list-head h2 { margin-bottom: 0; padding-bottom: 10px; border-bottom: none; }
+.ml-wrap .ml-filters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ml-wrap .ml-filters select,
+.ml-wrap .ml-filters input[type=text] {
+    height: 28px; padding: 0 8px; font-size: 12px; font-family: inherit;
+    border: 1px solid var(--mla-line); border-radius: 3px;
+    background: #fff; color: var(--mla-text); box-sizing: border-box;
+}
+.ml-wrap .ml-filters select { min-width: 96px; }
+.ml-wrap .ml-filters input[type=text] { width: 150px; }
+.ml-wrap .ml-filters .ml-btn { padding: 5px 12px; font-size: 12px; }
+.ml-wrap .ml-export-desc { font-size: 12px; color: var(--mla-sub); line-height: 1.7; margin: -4px 0 14px; }
+.ml-wrap .ml-export-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.ml-wrap .ml-btn-ghost { background: #f0f6ec; color: var(--mla-green); border: 1px solid #cbdfc0; }
+.ml-wrap .ml-btn-ghost:hover { background: #e5f1dc; color: var(--mla-green); }
+@media (max-width: 700px) {
+    .ml-wrap .ml-row { flex-direction: column; }
+    .ml-wrap .ml-side { width: 100%; }
+}
