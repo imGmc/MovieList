@@ -92,9 +92,9 @@
 }
 .ml-wrap .ml-table .ml-thumb-empty {
     width: 36px; height: 50px; border-radius: 3px;
-    background: linear-gradient(135deg,#4CB8C4,#3CD3AD);
+    background: linear-gradient(135deg,#E8EDF2,#D5DFE9);
     display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 12px;
+    color: #4b4a48; font-size: 12px;
 }
 .ml-wrap .ml-tag {
     display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 8px;

@@ -62,7 +62,7 @@ $contentType = $typeMap[$ext] ?? 'application/octet-stream';
 $sendHeaders = static function (string $type, int $maxAge, string $etag): void {
     header('Content-Type: ' . $type);
     header('Cache-Control: public, max-age=' . $maxAge);
-    header('X-ML-Cover: ' . ($maxAge > 0 ? 'cache' : 'live'));
+    header('X-ML-Cover: cache');
     header('ETag: "' . $etag . '"');
 };
 

@@ -9,7 +9,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
  *
  * @package MovieList
  * @author 关关和六六
- * @version 1.1.7
+ * @version 1.1.8
  * @since 1.3.0
  * @link https://www.gmcllp.cn
  */
@@ -76,7 +76,7 @@ class MovieList_Plugin implements PluginInterface
     /**
      * 禁用插件：撤销面板与菜单。
      * 数据表默认保留（数据为站长手工录入，不随禁用丢失），
-     * 仅当设置中勾选「卸载时删除数据表」时才删除。
+     * 仅当设置中勾选「禁用时删除数据表」时才删除。
      * 签名依据：PluginInterface 的 deactivate 返回 string（Notice 在站代码为证）。
      *
      * @access public
@@ -126,7 +126,7 @@ class MovieList_Plugin implements PluginInterface
             null,
             '90',
             _t('封面缓存天数'),
-            _t('封面图片在本地缓存的天数，到期后重新抓取。默认 90 天；填 0 或负数则始终重新抓取，留空按 90 天处理。')
+            _t('封面图片在本地缓存的天数，到期后重新抓取。默认 90 天，可填 1-3650；留空或超出范围按 90 天处理。')
         );
         $form->addInput($cacheDays);
 
@@ -134,8 +134,8 @@ class MovieList_Plugin implements PluginInterface
             'delTable',
             [1 => _t('删除数据表')],
             [0],
-            _t('卸载动作'),
-            _t('禁用插件不会删除数据表；勾选后卸载时会连同数据一起删除。')
+            _t('禁用动作'),
+            _t('禁用插件不会删除数据表；勾选后禁用时会连同数据一起删除。')
         );
         $form->addInput($delTable->multiMode());
     }

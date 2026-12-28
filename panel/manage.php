@@ -112,7 +112,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             $notice->set('片名不能为空。', 'error');
             $response->goBack();
         }
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || false === strtotime($date)) {
+        if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $date, $m) || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
             $notice->set('观看日期格式不正确。', 'error');
             $response->goBack();
         }
@@ -478,7 +478,7 @@ $csrfToken = $security->getToken($request->getRequestUrl());
 
             <!-- 数据导出 -->
             <div class="ml-card">
-                <h2>数据导出 <small>导出全部 <?php echo $total; ?> 条记录</small></h2>
+                <h2>数据导出 <small>导出全部记录</small></h2>
                 <p class="ml-export-desc">JSON 用于备份与迁移（可完整还原）；CSV 适合 Excel 查看与整理（含 BOM 头，中文不乱码）。</p>
                 <div class="ml-export-actions">
                     <form method="post" action="<?php echo $panelUrl; ?>">
